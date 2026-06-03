@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trang chủ (Light Mode)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f3f3fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d7;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737686;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#737686",
+                        "on-background": "#191b23",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-surface-variant": "#434655",
+                        "primary": "#004ac6",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-dim": "#d9d9e5",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "surface-bright": "#faf8ff",
+                        "inverse-on-surface": "#f0f0fb",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "on-secondary-fixed-variant": "#004395",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#0053db",
+                        "surface-container-low": "#f3f3fe",
+                        "surface-container": "#ededf9",
+                        "background": "#faf8ff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface": "#191b23",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-primary-container": "#eeefff",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#c3c6d7",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3039",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary": "#943700",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "secondary-container": "#2170e4",
+                        "surface-variant": "#e1e2ed",
+                        "secondary": "#0058be",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#bc4800",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#2563eb",
+                        "surface-container-highest": "#e1e2ed",
+                        "on-tertiary-container": "#ffede6",
+                        "surface": "#faf8ff",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-container": "#fefcff",
+                        "surface-container-high": "#e7e7f3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "3xl": "64px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "code-sm": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed top-0 left-0 h-full flex flex-col p-4 z-50 bg-surface-container-lowest border-r border-outline-variant w-64">
+<div class="mb-8 px-2">
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary">TechBlog</h1>
+<p class="text-label-sm text-on-surface-variant">IT Tutorial Platform</p>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto">
+<!-- Nav Item: Trang chủ (Active) -->
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold border-r-2 border-primary bg-surface-container transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Trang chủ</span>
+</a>
+<!-- Nav Items -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="article">article</span>
+<span class="font-label-md text-label-md">Bài hướng dẫn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-label-md text-label-md">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="font-label-md text-label-md">Thẻ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-label-md text-label-md">Dự án</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="font-label-md text-label-md">Chuẩn bị phỏng vấn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Lộ trình học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-md text-label-md">Trợ lý AI</span>
+</a>
+<div class="pt-4 mt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-md text-label-md">Thông báo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+<span class="font-label-md text-label-md">Giới thiệu</span>
+</a>
+</div>
+</nav>
+<div class="mt-auto space-y-4">
+<button class="w-full bg-primary text-on-primary font-label-md py-3 rounded-xl hover:opacity-90 transition-opacity">
+                Đăng ký bản tin
+            </button>
+<div class="flex flex-col gap-1">
+<button class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="light_mode">light_mode</span>
+<span class="font-label-md text-label-md">Chế độ sáng</span>
+</button>
+<button class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Cài đặt</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- TopAppBar (Shared Component Content) -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-40 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-body-lg text-body-lg" href="#">Mới nhất</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-body-lg text-body-lg" href="#">Xu hướng</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary" data-icon="search">search</span>
+<input class="bg-surface-container-low border border-outline-variant text-on-surface rounded-full py-2 pl-10 pr-4 w-64 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Tìm kiếm bài viết (Ctrl + K)" type="text"/>
+</div>
+<button class="text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined text-[28px]" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Layout Container -->
+<main class="ml-64 pt-16 flex">
+<!-- Center Content Area -->
+<div class="flex-1 max-w-[1000px] mx-auto px-8 py-10">
+<!-- Hero Banner -->
+<section class="relative rounded-xl overflow-hidden mb-12 h-[400px] flex items-end">
+<img alt="Hero Banner" class="absolute inset-0 w-full h-full object-cover" data-alt="A futuristic dark-themed office setup for a software engineer, featuring multiple monitors displaying complex code and glowing data visualizations. The lighting is dominated by neon blue and violet hues, casting soft shadows on a high-end mechanical keyboard. The atmosphere is professional, focused, and technologically advanced, mirroring a minimalist SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAl_fB_d4UbvVO31xAHwdLoLz-Rx9-9Lqa0Ts3NmLoxswAh7VC7GoUAxmu7PdR6duDMMksG6kYdtXF1rAkIdL7iE5Tid8fIHuFGy8-37pFUqrW-R5JFLcUU50dpRn3988llEbH7pkx0sMIQQah61tXSIS_FwScPEIlMDTz9y-5LjKN9Uln7QBe1DINdxHOB9vGqzH4iQm0lK7GyvXl7MrTfAizSenV7WMY6c9ZpWm1C8FfHae-EhyyorZ1WH8p1tEcl_LfF9ItAVJQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/20 to-transparent"></div>
+<div class="relative p-10 max-w-2xl">
+<span class="inline-block px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm mb-4">KHÓA HỌC MỚI</span>
+<h2 class="font-headline-lg text-headline-lg text-on-background mb-4">Mastering Next.js 14 &amp; App Router</h2>
+<p class="text-on-surface-variant text-body-lg mb-6">Xây dựng ứng dụng web hiệu năng cao với các tính năng mới nhất từ React Server Components và Server Actions.</p>
+<button class="bg-primary text-on-primary font-label-md px-8 py-3 rounded-lg hover:brightness-110 transition-all">Bắt đầu học ngay</button>
+</div>
+</section>
+<!-- Featured Tutorials (Grid) -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Hướng dẫn nổi bật</h3>
+<a class="text-primary hover:underline font-label-md" href="#">Xem tất cả</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Feature Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:border-primary transition-all">
+<div class="h-48 overflow-hidden">
+<img alt="Docker Tutorial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean 3D illustration of a blue Docker whale container floating on a dark navy background. The style is minimalist and digital, with glowing blue light particles and soft ambient occlusion. The composition is centered and sleek, fitting a professional developer tutorial series." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChBcENfECHaKiszHvDMDzNqHszj8ESmof-6Zz3K75QmGN2ADy1WYurhfsUnIZGE_XH_ftrmwJe7y7LahBzEYNlOz_9pCTdZkDVqB93GP0NssQTPAtGztckSXftWyOCohwey5foO6sd448l_dOY6QA3T_vj8d4oEMYVEJpRaEZ3NwLn-ziwl8PLWUrHrX6qbF7yVAvTgHjanvJwRqxM3NSMscaMLcVsudK6hyAo9dgAZKdB76zjHnWPpgDdNpWVYFJkHMEiLRZ9f6c"/>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Docker cho người mới bắt đầu</h4>
+<p class="text-on-surface-variant text-body-md line-clamp-2">Tìm hiểu cách container hóa ứng dụng từ con số 0 đến triển khai thực tế.</p>
+</div>
+</div>
+<!-- Feature Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:border-primary transition-all">
+<div class="h-48 overflow-hidden">
+<img alt="Python AI" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstract artistic representation of artificial intelligence neural networks using glowing fiber optic lines on a deep slate background. The colors are limited to electric blue and white. The aesthetic is modern, high-tech, and sharp, reflecting deep learning concepts." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf-xlKYci3SFck-IMfLDt5Eblyk6mqYqojHNnlz4lZM-JHoaOkMsOhA4Ed5tQG2z5y-JnggFOjuCPGXs38cxz9kFoXlQo6N6XFXRddM_bPbsckNSEVmFrboCCgPw0G7ynZSyNCvXVSXpXh2YtysMKU-SeG9o80VIGfjRWuaJ3ti7hkqZogG7ghYL6pwb4T0FaQ9LCqZHK2J1S-wugw2XbqrblCj-_TjLE4asJxTSOqWa4B3KVn3UIPMKk6aQXSCLkIe0oE0l-aBBA"/>
+</div>
+<div class="p-6">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-2 group-hover:text-primary transition-colors">Python AI &amp; Machine Learning</h4>
+<p class="text-on-surface-variant text-body-md line-clamp-2">Khám phá thế giới trí tuệ nhân tạo với thư viện Scikit-learn và TensorFlow.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Popular Categories -->
+<section class="mb-12">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Danh mục phổ biến</h3>
+<div class="flex flex-wrap gap-3">
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#Frontend</a>
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#Backend</a>
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#DevOps</a>
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#Database</a>
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#AI/ML</a>
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#Mobile-App</a>
+<a class="px-4 py-2 bg-surface-container text-on-surface rounded-full font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors" href="#">#Security</a>
+</div>
+</section>
+<!-- Latest Articles -->
+<section>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6">Bài viết mới nhất</h3>
+<div class="space-y-8">
+<!-- Blog Card 1 -->
+<article class="flex flex-col md:flex-row gap-8 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:border-primary transition-all">
+<div class="w-full md:w-64 h-48 flex-shrink-0 rounded-lg overflow-hidden">
+<img alt="React Performance" class="w-full h-full object-cover" data-alt="A stylized technical diagram of a web browser rendering engine with glowing gears and high-speed data streams. The background is a dark matte grey, and the accents are in vibrant primary blue. The visual style is isometric and modern, emphasizing speed and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG073J8NrcCI3XyUCH2j3wIcbvbutF2Jua6PrZaLeAV9LvbQ6pm8XU60x_XUQFNb7-jDzifCWDNyVzB2654zjsIedn2VxQ1IMHdZ4wKqmNEYASo_rw2KOXjoeCHxlTIiOaolwvLXQey41xFHiRhlorb6Op_pFRGk8pFAsW6HAwLzPw64tolKbnH1z_HjesXljhs3rOFf1tCjnazCNkJTA4Eqkd8-WmvAX-E93RwKa_KDpdz_of3tLydbZI3rlY7QXSeRyPS7uwgOY"/>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex items-center gap-3 text-label-sm mb-3">
+<span class="text-primary font-bold">FRONTEND</span>
+<span class="text-on-surface-variant">•</span>
+<span class="text-on-surface-variant">12 Tháng 5, 2024</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3 hover:text-primary cursor-pointer transition-colors">Tối ưu hiệu năng React App với useMemo và useCallback</h4>
+<p class="text-on-surface-variant text-body-md mb-4 flex-1">Khi nào nên dùng và khi nào không nên dùng? Phân tích chuyên sâu về cách React hoạt động dưới "nắp capo".</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-code-sm text-code-sm">#react</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-code-sm text-code-sm">#performance</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xs">NL</div>
+<span class="text-label-md font-label-md text-on-surface">Nguyễn Long</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+<span class="text-label-sm">1.2k</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+<span class="text-label-sm">84</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="comment">comment</span>
+<span class="text-label-sm">12</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+<!-- Blog Card 2 -->
+<article class="flex flex-col md:flex-row gap-8 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant hover:border-primary transition-all">
+<div class="w-full md:w-64 h-48 flex-shrink-0 rounded-lg overflow-hidden">
+<img alt="Golang Backend" class="w-full h-full object-cover" data-alt="Conceptual artwork of a gopher character interacting with cloud server nodes. High-contrast lighting with deep blue and white tones. The server nodes are represented as glowing geometric cubes connected by data lines, creating a sense of a complex backend infrastructure." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsEQC8xrMjfYUS68sXL-iKwrqDQBWB3gCLJlnlSQ9cRLvMRAOQR20NoXpRepiRVXTBc_HHS_ktRtdwZvuG3epd9EnU9Kr-ko-tvpbgKFeEMCAeI_RQ6trYyrdoeELAiC9UiAGPO2r2Lyi-MTJ-lrcd2bzOV6JE4WBTEuUgKAITtrk7APg4aIgaMAvCoAw8y3dYgKxDOnMeDwYj4KHx_D5NqVY3HTIQPZosdzVuqgEOATNWy34UthZgaUGq3eshjogabJ3YUTYeUZs"/>
+</div>
+<div class="flex-1 flex flex-col">
+<div class="flex items-center gap-3 text-label-sm mb-3">
+<span class="text-tertiary font-bold uppercase">Backend</span>
+<span class="text-on-surface-variant">•</span>
+<span class="text-on-surface-variant">10 Tháng 5, 2024</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-3 hover:text-primary cursor-pointer transition-colors">Xây dựng Microservices với Go và gRPC</h4>
+<p class="text-on-surface-variant text-body-md mb-4 flex-1">Hướng dẫn chi tiết cách thiết kế hệ thống phân tán chịu tải cao sử dụng Go.</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-code-sm text-code-sm">#golang</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant rounded font-code-sm text-code-sm">#grpc</span>
+</div>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold text-xs">TH</div>
+<span class="text-label-md font-label-md text-on-surface">Trần Huy</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+<span class="text-label-sm">856</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="thumb_up">thumb_up</span>
+<span class="text-label-sm">56</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="comment">comment</span>
+<span class="text-label-sm">5</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- Right Sidebar -->
+<aside class="w-80 px-8 py-10 border-l border-outline-variant hidden lg:block h-screen sticky top-0 overflow-y-auto bg-surface-container-lowest">
+<!-- Search Bar (Large) -->
+<div class="mb-10">
+<h5 class="font-headline-md text-headline-md text-[18px] text-on-surface mb-4">Tìm kiếm</h5>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-3 pl-4 pr-10 focus:ring-2 focus:ring-primary focus:outline-none text-on-surface" placeholder="Nhập từ khóa..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+</div>
+</div>
+<!-- Recently Updated -->
+<div class="mb-10">
+<h5 class="font-headline-md text-headline-md text-[18px] text-on-surface mb-4">Cập nhật gần đây</h5>
+<div class="space-y-4">
+<a class="group block" href="#">
+<p class="text-on-surface-variant text-label-sm mb-1">2 giờ trước</p>
+<h6 class="text-on-surface font-label-md group-hover:text-primary transition-colors">Cấu hình Nginx cho Single Page Application</h6>
+</a>
+<a class="group block" href="#">
+<p class="text-on-surface-variant text-label-sm mb-1">5 giờ trước</p>
+<h6 class="text-on-surface font-label-md group-hover:text-primary transition-colors">So sánh hiệu năng giữa Bun và Node.js</h6>
+</a>
+<a class="group block" href="#">
+<p class="text-on-surface-variant text-label-sm mb-1">Hôm qua</p>
+<h6 class="text-on-surface font-label-md group-hover:text-primary transition-colors">Tạo Extension Chrome đầu tiên của bạn</h6>
+</a>
+</div>
+</div>
+<!-- Trending Tags -->
+<div class="mb-10">
+<h5 class="font-headline-md text-headline-md text-[18px] text-on-surface mb-4">Trending Tags</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container rounded font-label-sm text-label-sm border border-outline-variant cursor-pointer hover:border-primary text-on-surface">#javascript</span>
+<span class="px-3 py-1 bg-surface-container rounded font-label-sm text-label-sm border border-outline-variant cursor-pointer hover:border-primary text-on-surface">#tailwindcss</span>
+<span class="px-3 py-1 bg-surface-container rounded font-label-sm text-label-sm border border-outline-variant cursor-pointer hover:border-primary text-on-surface">#nextjs</span>
+<span class="px-3 py-1 bg-surface-container rounded font-label-sm text-label-sm border border-outline-variant cursor-pointer hover:border-primary text-on-surface">#rust</span>
+<span class="px-3 py-1 bg-surface-container rounded font-label-sm text-label-sm border border-outline-variant cursor-pointer hover:border-primary text-on-surface">#docker</span>
+<span class="px-3 py-1 bg-surface-container rounded font-label-sm text-label-sm border border-outline-variant cursor-pointer hover:border-primary text-on-surface">#aws</span>
+</div>
+</div>
+<!-- Newsletter Subscription -->
+<div class="bg-primary-container p-6 rounded-xl text-on-primary-container">
+<h5 class="font-headline-md text-headline-md text-[18px] mb-2">Đăng ký nhận tin</h5>
+<p class="text-label-md opacity-80 mb-4">Nhận bài viết hướng dẫn mới nhất trực tiếp vào hộp thư của bạn.</p>
+<form class="space-y-3">
+<input class="w-full bg-white/10 border border-white/20 rounded-lg py-2 px-4 placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/30" placeholder="Email của bạn" type="email"/>
+<button class="w-full bg-white text-primary-container font-label-md py-2 rounded-lg hover:bg-opacity-90 transition-all">Đăng ký</button>
+</form>
+</div>
+</aside>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="ml-64 w-auto py-8 mt-auto flex flex-col items-center gap-4 bg-surface-container-high border-t border-outline-variant">
+<div class="flex gap-8">
+<a class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-opacity duration-300" href="#">Quyền riêng tư</a>
+<a class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-opacity duration-300" href="#">Điều khoản</a>
+<a class="text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-opacity duration-300" href="#">Sitemap</a>
+</div>
+<p class="font-label-sm text-label-sm text-primary">© 2024 TechBlog. Nền tảng hướng dẫn CNTT hiện đại.</p>
+</footer>
+<script>
+        // Micro-interaction for search shortcut
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[placeholder*="Ctrl + K"]').focus();
+            }
+        });
+
+        // Simple active state toggle simulation for sidebar
+        const navLinks = document.querySelectorAll('aside nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('text-primary', 'font-bold', 'border-r-2', 'border-primary', 'bg-surface-container');
+                    l.classList.add('text-on-surface-variant', 'hover:text-primary');
+                });
+                link.classList.add('text-primary', 'font-bold', 'border-r-2', 'border-primary', 'bg-surface-container');
+                link.classList.remove('text-on-surface-variant', 'hover:text-primary');
+            });
+        });
+    </script>
+</body></html>

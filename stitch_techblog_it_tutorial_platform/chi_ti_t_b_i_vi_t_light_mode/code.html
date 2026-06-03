@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TechBlog - Chi tiết bài viết (Light Mode)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#737686",
+                    "on-background": "#191b23",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-surface-variant": "#434655",
+                    "primary": "#004ac6",
+                    "tertiary-fixed": "#ffdbcd",
+                    "surface-dim": "#d9d9e5",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "surface-bright": "#faf8ff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "on-error-container": "#93000a",
+                    "surface-tint": "#0053db",
+                    "surface-container-low": "#f3f3fe",
+                    "surface-container": "#ededf9",
+                    "background": "#faf8ff",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "inverse-primary": "#b4c5ff",
+                    "on-surface": "#191b23",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-primary-container": "#eeefff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c3c6d7",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2e3039",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "tertiary": "#943700",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "secondary-container": "#2170e4",
+                    "surface-variant": "#e1e2ed",
+                    "secondary": "#0058be",
+                    "on-secondary-fixed": "#001a42",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#bc4800",
+                    "primary-fixed": "#dbe1ff",
+                    "primary-container": "#2563eb",
+                    "surface-container-highest": "#e1e2ed",
+                    "on-tertiary-container": "#ffede6",
+                    "surface": "#faf8ff",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-container": "#fefcff",
+                    "surface-container-high": "#e7e7f3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "sm": "8px",
+                    "3xl": "64px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "margin-desktop": "32px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "base": "4px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #faf8ff; }
+        ::-webkit-scrollbar-thumb { background: #c3c6d7; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #737686; }
+        .glass-effect { backdrop-filter: blur(8px); background-color: rgba(250, 248, 255, 0.8); }
+        .toc-active { color: #004ac6; border-left: 2px solid #004ac6; padding-left: 12px; }
+        .code-block { background: #f3f3fe; border: 1px solid #c3c6d7; border-radius: 0.5rem; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-full flex flex-col p-4 z-50 bg-surface-container-low border-r border-outline-variant w-64 hidden md:flex">
+<div class="mb-8 px-2">
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary">TechBlog</h1>
+<p class="text-label-sm text-on-surface-variant">IT Tutorial Platform</p>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md">Trang chủ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold border-r-2 border-primary bg-primary-fixed rounded-lg group" href="#">
+<span class="material-symbols-outlined">article</span>
+<span class="font-label-md">Bài hướng dẫn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-md">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span class="font-label-md">Thẻ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md">Dự án</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-md">Chuẩn bị phỏng vấn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md">Lộ trình học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md">Trợ lý AI</span>
+</a>
+<div class="pt-4 mt-4 border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md">Thông báo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">info</span>
+<span class="font-label-md">Giới thiệu</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-label-md">Liên hệ</span>
+</a>
+</div>
+</nav>
+<div class="mt-auto pt-4 space-y-4">
+<button class="w-full bg-primary text-on-primary py-2 px-4 rounded-xl font-label-md hover:opacity-90 transition-all scale-95 active:scale-90 duration-150">
+            Đăng ký bản tin
+        </button>
+<div class="flex justify-around border-t border-outline-variant pt-4">
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">light_mode</span></button>
+<button class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-0 md:left-64 h-16 flex justify-between items-center px-4 md:px-8 z-40 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface"><span class="material-symbols-outlined">menu</span></button>
+<div class="hidden sm:flex gap-6">
+<a class="font-label-md text-primary border-b-2 border-primary pb-1" href="#">Mới nhất</a>
+<a class="font-label-md text-on-surface-variant hover:text-primary transition-all" href="#">Xu hướng</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden lg:block">
+<input class="bg-surface-container-low border border-outline-variant rounded-full py-1.5 px-4 pl-10 text-label-md focus:ring-2 focus:ring-primary focus:outline-none w-64 transition-all" placeholder="Tìm kiếm (Ctrl + K)" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary"><span class="material-symbols-outlined">search</span></button>
+<button class="p-1 rounded-full border-2 border-primary/20"><span class="material-symbols-outlined text-[28px] text-primary" style="font-variation-settings: 'FILL' 1;">account_circle</span></button>
+</div>
+</header>
+<!-- Main Content Grid -->
+<main class="pt-16 md:pl-64 min-h-screen">
+<div class="max-w-[1440px] mx-auto px-4 md:px-8 py-8 flex flex-col lg:flex-row gap-8">
+<!-- Central Content Column (720px focused column) -->
+<div class="flex-1 max-w-[800px] mx-auto w-full">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 text-label-sm text-on-surface-variant mb-6">
+<a class="hover:text-primary" href="#">Trang chủ</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Bài hướng dẫn</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Kiến trúc Microservices</span>
+</nav>
+<!-- Article Header -->
+<header class="mb-8">
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-full font-label-sm">#SystemDesign</span>
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full font-label-sm">#Backend</span>
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full font-label-sm">#Architecture</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-6 leading-tight">
+                    Xây dựng Hệ thống Microservices Quy mô lớn với NestJS và Kafka
+                </h1>
+<div class="flex items-center justify-between py-6 border-y border-outline-variant">
+<div class="flex items-center gap-4">
+<img alt="Avatar" class="w-12 h-12 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoBge_3Z311ie-MnoxqbLXl7UdrAKrmJyXkt4Sh6BkRldK-n5kpJDO_ndbYSeIsqQ7MXRiBOJRSXAFJfy7I0OM8PyaTnG6m0F2wYgmFEUg2ZCXhk1hKSD0uYfSm6MKvUdb9Ft3IXbCMIudnRAHOHNEthiPTv8VQ3qzP662uh5DhQKyZxrwEQKyWnYFxhvNN4xYdpIT1-tzSGfn_IxkxEnDNaUJQbvnc585TiQj9qtyvqn_UF0-uyIR7Y5CKjpkcqCRhuIYLvHFo0o"/>
+<div>
+<p class="font-label-md text-on-surface">Nguyễn Minh Quân</p>
+<p class="text-label-sm text-on-surface-variant">Senior Backend Engineer tại TechFlow</p>
+</div>
+</div>
+<div class="text-right text-label-sm text-on-surface-variant space-y-1">
+<p class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-[16px]">calendar_today</span> 12 Tháng 10, 2024</p>
+<p class="flex items-center justify-end gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 15 phút đọc</p>
+</div>
+</div>
+</header>
+<!-- Hero Cover Image -->
+<div class="relative w-full aspect-video rounded-xl overflow-hidden mb-12 shadow-lg">
+<img alt="Article Cover" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu8HDHlg23sSn8kw4xTOWqfaRIcdih2LHZ2Cq7vV2lyFiECGqGKGPzAiQiDjHrzrd9lreCN3fc2kZoXBxkk9gXLak-v9d1vISBAkD1DUkf-ESXD3L0Y2kgUBT0TMVI2IJiIpUWv58o1LwMI32zxQbfBoFOsk6V-6M4DVjW_n-eAnKrZhzH34WZF1EN8qV--wfx8gtuN3y-AdZ8bfDZttKK0P4CyEH6itIiJKBTMAMuLuppm4ivMsc2jfEqqJubvvtbq0P5fa5RDTQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent"></div>
+</div>
+<!-- Article Content -->
+<article class="prose prose-lg max-w-none font-body-md text-on-surface-variant leading-relaxed">
+<p class="text-body-lg text-on-surface mb-8 italic border-l-4 border-primary pl-6">
+                    "Trong kỷ nguyên của các ứng dụng phân tán, việc lựa chọn công nghệ phù hợp để xử lý hàng triệu sự kiện mỗi giây là bài toán sống còn cho mọi doanh nghiệp công nghệ."
+                </p>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-12 mb-4" id="gioi-thieu">1. Giới thiệu về Event-Driven Architecture</h2>
+<p class="mb-6">
+                    Event-Driven Architecture (EDA) không còn là một khái niệm mới mẻ, nhưng việc triển khai nó một cách hiệu quả với NestJS đòi hỏi một sự hiểu biết sâu sắc về cách thức hoạt động của Message Broker như Kafka. Trong bài viết này, chúng ta sẽ đi sâu vào kỹ thuật liên lạc không đồng bộ giữa các services.
+                </p>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant mb-8">
+<h4 class="text-primary font-label-md mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined">lightbulb</span> LƯU Ý QUAN TRỌNG
+                    </h4>
+<p class="text-label-md text-on-surface">Việc sử dụng Kafka yêu cầu cấu hình hạ tầng khá phức tạp, hãy đảm bảo bạn đã có kiến thức cơ bản về Docker và Zookeeper trước khi bắt đầu.</p>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-12 mb-4" id="cau-hinh">2. Cấu hình NestJS Microservice</h2>
+<p class="mb-4">Dưới đây là cách khởi tạo một Producer service đơn giản trong NestJS:</p>
+<div class="code-block p-4 mb-8">
+<div class="flex justify-between items-center mb-3 border-b border-outline-variant pb-2">
+<span class="text-label-sm text-on-surface-variant font-mono text-[14px]">main.ts</span>
+<button class="text-label-sm text-primary hover:underline">Copy</button>
+</div>
+<pre class="font-mono text-[14px] overflow-x-auto text-on-surface-variant"><span class="text-secondary font-semibold">async function</span> <span class="text-primary font-semibold">bootstrap</span>() {
+  <span class="text-secondary font-semibold">const</span> app = <span class="text-secondary font-semibold">await</span> NestFactory.<span class="text-primary font-semibold">createMicroservice</span>&lt;MicroserviceOptions&gt;(AppModule, {
+    transport: Transport.KAFKA,
+    options: {
+      client: {
+        brokers: [<span class="text-tertiary font-semibold">'localhost:9092'</span>],
+      },
+      consumer: {
+        groupId: <span class="text-tertiary font-semibold">'order-consumer'</span>,
+      },
+    }
+  });
+  <span class="text-secondary font-semibold">await</span> app.<span class="text-primary font-semibold">listen</span>();
+}</pre>
+</div>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-12 mb-4" id="bang-du-lieu">3. So sánh hiệu năng các Message Broker</h2>
+<div class="overflow-x-auto mb-8 border border-outline-variant rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container">
+<th class="p-4 font-label-md border-b border-outline-variant">Tính năng</th>
+<th class="p-4 font-label-md border-b border-outline-variant">Apache Kafka</th>
+<th class="p-4 font-label-md border-b border-outline-variant">RabbitMQ</th>
+<th class="p-4 font-label-md border-b border-outline-variant">Redis Pub/Sub</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 border-b border-outline-variant">Throughput</td>
+<td class="p-4 border-b border-outline-variant text-primary font-semibold">Cực cao</td>
+<td class="p-4 border-b border-outline-variant">Trung bình</td>
+<td class="p-4 border-b border-outline-variant">Cao</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4 border-b border-outline-variant">Độ trễ (Latency)</td>
+<td class="p-4 border-b border-outline-variant">~10ms</td>
+<td class="p-4 border-b border-outline-variant text-primary font-semibold">~1ms</td>
+<td class="p-4 border-b border-outline-variant text-primary font-semibold">&lt; 1ms</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">Persistence</td>
+<td class="p-4">Mặc định</td>
+<td class="p-4">Cấu hình được</td>
+<td class="p-4">Không (In-memory)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote class="border-l-4 border-secondary bg-surface-container-low p-6 my-8 rounded-r-lg italic text-on-surface">
+                    "Kafka không chỉ là một hàng đợi tin nhắn, nó là một distributed commit log cho phép bạn tái cấu trúc trạng thái của toàn bộ hệ thống từ quá khứ."
+                </blockquote>
+<h2 class="text-headline-md font-headline-md text-on-surface mt-12 mb-4" id="ket-luan">Kết luận</h2>
+<p class="mb-12">
+                    Lựa chọn NestJS và Kafka mang lại sự linh hoạt tuyệt vời cho các hệ thống đòi hỏi khả năng mở rộng cao. Tuy nhiên, hãy luôn cân nhắc giữa độ phức tạp vận hành và lợi ích kiến trúc mà nó mang lại.
+                </p>
+</article>
+<!-- Action Bar -->
+<div class="flex items-center justify-between py-8 border-y border-outline-variant mb-12">
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-full transition-all group">
+<span class="material-symbols-outlined group-hover:text-primary">thumb_up</span>
+<span class="font-label-md">2.4k</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container hover:bg-surface-container-high rounded-full transition-all group">
+<span class="material-symbols-outlined group-hover:text-primary">chat_bubble</span>
+<span class="font-label-md">128</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-label-sm text-on-surface-variant">Chia sẻ:</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary-fixed hover:text-primary transition-all"><span class="material-symbols-outlined">share</span></button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary-fixed hover:text-primary transition-all"><span class="material-symbols-outlined">bookmark</span></button>
+</div>
+</div>
+<!-- Prev/Next Navigation -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
+<a class="p-6 rounded-xl border border-outline-variant hover:border-primary transition-all group bg-surface-container-low" href="#">
+<p class="text-label-sm text-on-surface-variant mb-2">← Bài trước</p>
+<h4 class="font-headline-md text-[18px] group-hover:text-primary transition-colors">Tối ưu hóa Docker Image cho Production</h4>
+</a>
+<a class="p-6 rounded-xl border border-outline-variant hover:border-primary transition-all group bg-surface-container-low text-right" href="#">
+<p class="text-label-sm text-on-surface-variant mb-2">Bài kế tiếp →</p>
+<h4 class="font-headline-md text-[18px] group-hover:text-primary transition-colors">Bảo mật API với JWT và Passport trong NestJS</h4>
+</a>
+</div>
+<!-- Comments Section -->
+<section class="mb-16">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-8">Bình luận (3)</h3>
+<div class="space-y-8">
+<div class="flex gap-4">
+<img class="w-10 h-10 rounded-full border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbMfUNttLHFmu-T3TTZj5AJskcumJRzuHyb_3D13R0_p-ZGd4ikhSGW8OLFgSSREzoOAlRkenlJaGADnDovBjiz64VJCiAyTQQDqzWDiLzm6UmLmb6rAwNKxoOPq3mE7oQe1SQoIEo0BjGGJ03fY_IzUgX3feDEmM0cmyKVuZ80FG7ifHgY-91764tUh7I93IMIpvluSVfyJxfxdqQ9c8Mxyp8cMoVni97SFzujyl1s8homAn2TLP1nJf5pyD6lbPnAUVbmIGCAGU"/>
+<div class="flex-1">
+<div class="bg-surface-container p-4 rounded-2xl rounded-tl-none border border-outline-variant/30">
+<div class="flex justify-between mb-2">
+<span class="font-label-md text-primary">Lê Hoàng Nam</span>
+<span class="text-label-sm text-on-surface-variant">2 giờ trước</span>
+</div>
+<p class="text-body-md text-on-surface">Bài viết rất chi tiết! Mình đang gặp khó khăn khi xử lý retry logic trong Kafka, hy vọng bạn có thể viết thêm về phần này.</p>
+</div>
+<div class="flex gap-4 mt-2 ml-2">
+<button class="text-label-sm text-on-surface-variant hover:text-primary">Thích</button>
+<button class="text-label-sm text-on-surface-variant hover:text-primary">Trả lời</button>
+</div>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+<div class="flex-1">
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-xl p-4 text-body-md focus:ring-2 focus:ring-primary focus:outline-none min-h-[100px] text-on-surface" placeholder="Viết bình luận của bạn..."></textarea>
+<div class="flex justify-end mt-3">
+<button class="bg-primary text-on-primary font-label-md py-2 px-6 rounded-lg hover:opacity-90">Gửi bình luận</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Sidebar Right (TOC & Related) -->
+<aside class="w-full lg:w-[320px] shrink-0 space-y-8">
+<!-- Table of Contents -->
+<div class="sticky top-24 p-6 bg-surface-container-low rounded-2xl border border-outline-variant">
+<h3 class="font-label-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">list</span> MỤC LỤC
+                </h3>
+<ul class="space-y-3 text-label-md text-on-surface-variant">
+<li><a class="toc-active block hover:text-primary transition-colors" href="#gioi-thieu">1. Giới thiệu EDA</a></li>
+<li><a class="block pl-4 hover:text-primary transition-colors" href="#cau-hinh">2. Cấu hình Microservice</a></li>
+<li><a class="block pl-4 hover:text-primary transition-colors" href="#bang-du-lieu">3. So sánh hiệu năng</a></li>
+<li><a class="block hover:text-primary transition-colors" href="#ket-luan">Kết luận</a></li>
+</ul>
+</div>
+<!-- Related Posts -->
+<div class="p-6 bg-surface-container-low rounded-2xl border border-outline-variant">
+<h3 class="font-label-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">recommend</span> BÀI VIẾT LIÊN QUAN
+                </h3>
+<div class="space-y-6">
+<a class="group block" href="#">
+<p class="text-label-sm text-primary mb-1">#Backend</p>
+<h4 class="font-label-md text-on-surface group-hover:text-primary transition-colors leading-snug">Scaling SQL Databases for Millions of Users</h4>
+</a>
+<a class="group block" href="#">
+<p class="text-label-sm text-primary mb-1">#DevOps</p>
+<h4 class="font-label-md text-on-surface group-hover:text-primary transition-colors leading-snug">K8s Clusters: Best Practices in 2024</h4>
+</a>
+<a class="group block" href="#">
+<p class="text-label-sm text-primary mb-1">#NestJS</p>
+<h4 class="font-label-md text-on-surface group-hover:text-primary transition-colors leading-snug">Dependency Injection Deep Dive</h4>
+</a>
+</div>
+</div>
+<!-- Popular Tutorials -->
+<div class="p-6 bg-primary-fixed border border-primary/20 rounded-2xl relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline-md text-[18px] text-primary mb-2">Học Backend Pro?</h3>
+<p class="text-label-md text-on-surface-variant mb-4">Nhận lộ trình học tập và code mẫu miễn phí qua email hàng tuần.</p>
+<button class="w-full bg-primary text-on-primary py-2 rounded-lg font-label-md">Đăng ký ngay</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-[100px] opacity-10 text-primary">school</span>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto flex flex-col items-center gap-4 bg-surface-container-lowest border-t border-outline-variant md:pl-64">
+<div class="flex gap-8">
+<a class="font-label-sm text-on-surface-variant hover:text-primary" href="#">Quyền riêng tư</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary" href="#">Điều khoản</a>
+<a class="font-label-sm text-on-surface-variant hover:text-primary" href="#">Sitemap</a>
+</div>
+<p class="font-label-sm text-on-surface-variant">© 2024 TechBlog. Nền tảng hướng dẫn CNTT hiện đại.</p>
+</footer>
+<!-- FAB (Mobile Only Search) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-lg flex items-center justify-center z-50">
+<span class="material-symbols-outlined">search</span>
+</button>
+<script>
+    // Simple Interaction: Scroll to ID
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // Update active state in TOC
+                document.querySelectorAll('.toc-active').forEach(el => el.classList.remove('toc-active'));
+                this.classList.add('toc-active');
+            }
+        });
+    });
+
+    // Search Shortcut
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+            e.preventDefault();
+            document.querySelector('input[type="text"]').focus();
+        }
+    });
+</script>
+</body></html>

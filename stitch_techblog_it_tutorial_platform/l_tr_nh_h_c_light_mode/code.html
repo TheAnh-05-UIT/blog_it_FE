@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lộ trình học (Light Mode) | TechBlog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "outline": "#737686",
+                "on-background": "#191b23",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed": "#d8e2ff",
+                "on-surface-variant": "#434655",
+                "primary": "#004ac6",
+                "tertiary-fixed": "#ffdbcd",
+                "surface-dim": "#d9d9e5",
+                "on-tertiary-fixed-variant": "#7d2d00",
+                "surface-bright": "#faf8ff",
+                "inverse-on-surface": "#f0f0fb",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-secondary-fixed-variant": "#004395",
+                "on-error-container": "#93000a",
+                "surface-tint": "#0053db",
+                "surface-container-low": "#f3f3fe",
+                "surface-container": "#ededf9",
+                "background": "#faf8ff",
+                "tertiary-fixed-dim": "#ffb596",
+                "inverse-primary": "#b4c5ff",
+                "on-surface": "#191b23",
+                "on-tertiary-fixed": "#360f00",
+                "on-primary-container": "#eeefff",
+                "on-error": "#ffffff",
+                "outline-variant": "#c3c6d7",
+                "on-secondary": "#ffffff",
+                "inverse-surface": "#2e3039",
+                "on-tertiary": "#ffffff",
+                "error": "#ba1a1a",
+                "tertiary": "#943700",
+                "primary-fixed-dim": "#b4c5ff",
+                "secondary-container": "#2170e4",
+                "surface-variant": "#e1e2ed",
+                "secondary": "#0058be",
+                "on-secondary-fixed": "#001a42",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#bc4800",
+                "primary-fixed": "#dbe1ff",
+                "primary-container": "#2563eb",
+                "surface-container-highest": "#e1e2ed",
+                "on-tertiary-container": "#ffede6",
+                "surface": "#faf8ff",
+                "on-primary-fixed": "#00174b",
+                "on-secondary-container": "#fefcff",
+                "surface-container-high": "#e7e7f3"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "margin-mobile": "16px",
+                "sm": "8px",
+                "3xl": "64px",
+                "lg": "24px",
+                "xs": "4px",
+                "margin-desktop": "32px",
+                "gutter": "24px",
+                "md": "16px",
+                "2xl": "48px",
+                "base": "4px",
+                "xl": "32px"
+            },
+            "fontFamily": {
+                "label-sm": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "body-sm": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "label-md": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "display-lg": ["48px", {"lineHeight": "60px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      body { background-color: #faf8ff; color: #191b23; }
+      .roadmap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+      .glass-card { background: #ffffff; border: 1px solid #e1e2ed; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); }
+      .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #c3c6d7; border-radius: 10px; }
+      .glow-primary { box-shadow: 0 10px 15px -3px rgba(0, 74, 198, 0.1); }
+    </style>
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="fixed top-0 left-0 h-full flex flex-col p-4 z-50 bg-surface-container-lowest border-r border-outline-variant w-64">
+<div class="mb-8 px-2 flex items-center gap-3">
+<span class="text-headline-md font-headline-md font-extrabold text-primary">TechBlog</span>
+</div>
+<nav class="flex-1 space-y-1 overflow-y-auto custom-scrollbar">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Trang chủ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">article</span>
+<span class="font-label-md text-label-md">Bài hướng dẫn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-label-md text-label-md">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">sell</span>
+<span class="font-label-md text-label-md">Thẻ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-md text-label-md">Dự án</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">quiz</span>
+<span class="font-label-md text-label-md">Chuẩn bị phỏng vấn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary font-bold border-r-2 border-primary bg-primary-fixed transition-colors duration-200 group active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-md text-label-md">Lộ trình học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Trợ lý AI</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md">Thông báo</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant space-y-1">
+<button class="w-full mb-4 py-2 bg-primary text-on-primary font-label-md text-label-md rounded-xl hover:opacity-90 transition-opacity">Đăng ký bản tin</button>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">light_mode</span>
+<span class="font-label-md text-label-md">Chế độ sáng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Cài đặt</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-40 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<h1 class="text-headline-md font-headline-md font-bold text-on-surface">Lộ trình học (Light Mode)</h1>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md" href="#">Mới nhất</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-label-md" href="#">Xu hướng</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-1.5 text-label-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all w-64 text-on-surface" placeholder="Tìm lộ trình... (Ctrl + K)" type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">account_circle</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 pt-24 pb-16 px-8 min-h-screen">
+<!-- Hero Section -->
+<section class="mb-12 relative overflow-hidden rounded-3xl p-12 bg-surface-container text-on-surface border border-outline-variant">
+<div class="relative z-10 max-w-2xl">
+<h2 class="font-display-lg text-display-lg mb-4 text-on-surface">Định hướng tương lai IT của bạn</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8">Tổng hợp các lộ trình học tập bài bản, từ con số 0 đến khi trở thành chuyên gia trong các lĩnh vực hot nhất ngành công nghệ thông tin.</p>
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-primary text-on-primary font-label-md rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all flex items-center gap-2">
+                        Bắt đầu ngay <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="px-6 py-3 border border-outline text-on-surface font-label-md rounded-xl hover:bg-surface-container-high transition-all">Tư vấn lộ trình</button>
+</div>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-primary/5 blur-[100px] rounded-full"></div>
+<div class="absolute -right-10 bottom-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[300px] text-primary" style="font-variation-settings: 'FILL' 0;">map</span>
+</div>
+</section>
+<!-- Filters & Sort -->
+<div class="flex justify-between items-center mb-8">
+<div class="flex gap-2">
+<span class="px-4 py-1.5 bg-primary text-on-primary text-label-sm rounded-full">Tất cả</span>
+<span class="px-4 py-1.5 border border-outline-variant text-on-surface-variant text-label-sm rounded-full hover:bg-surface-container-high cursor-pointer transition-all">Phát triển phần mềm</span>
+<span class="px-4 py-1.5 border border-outline-variant text-on-surface-variant text-label-sm rounded-full hover:bg-surface-container-high cursor-pointer transition-all">Hạ tầng &amp; Cloud</span>
+<span class="px-4 py-1.5 border border-outline-variant text-on-surface-variant text-label-sm rounded-full hover:bg-surface-container-high cursor-pointer transition-all">Dữ liệu &amp; AI</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="text-label-sm uppercase tracking-wider">Sắp xếp:</span>
+<select class="bg-transparent border-none text-label-md text-primary focus:ring-0 cursor-pointer">
+<option>Phổ biến nhất</option>
+<option>Mới cập nhật</option>
+<option>Thời gian học</option>
+</select>
+</div>
+</div>
+<!-- Roadmap Cards Grid -->
+<div class="roadmap-grid">
+<!-- Frontend Developer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Web developer workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw_nkFZOWahLk8Qsr9OEbz1o3is2N-0D7wkBmEAWuTtU404Z1LmK2_3HCTWiHFftxdsk-yP_VbL2PDN9uzH_NCIzOpwjDOryU4CcgpOlDVh-v9GnQ4BsKO0xk_dBo3-NIkC5hCgmXIUZPkVzKMODoZzcaytz1fbFqOxyESTQrtYLu5ZDulXTVJhioLLTd6nX2hK0D8WUekHdSqoIOxPNOzixAgDHd4NSeHjojwdqv99HAP0gBeBbx61C82cY7Zznz_my3zv24An2U"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-primary-container text-primary text-[10px] font-bold px-2 py-0.5 rounded border border-primary/30 uppercase tracking-tighter">PHỔ BIẾN</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Frontend Developer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Lộ trình toàn diện để làm chủ giao diện web hiện đại với React, Vue hoặc Angular.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">HTML, CSS &amp; JavaScript ES6+</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Frameworks (React / Vue / Angular)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Build Tools &amp; State Management</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">6-8 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+<!-- Backend Developer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Backend infrastructure" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7ae7YOwjOhr0hLK5n6MW5mj2t725yFz9Acz-aAMTFtIUTMU0LqbZVBNIE4EOSz9HLCNGjG0N60VZatO5MkVU57mhSjPaFZOZBD7IQ2yyMcDmSKQUVj89GiUU_hrJzVV3nH0mVdMxIL65xCm8g6xQ6OgbpQMnOCHR6d_JI3diJqu3lxb3ySvY9SKHKGw0tpqcvEekp8hSzjA10NO2GXfXjLxuU9TDVpRhHXyoL3bF59M2Qep0dh37Bh_MxOUZDqdU9TPjJJEQcNkk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Backend Developer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Xây dựng nền tảng vững chắc cho hệ thống, API và quản trị cơ sở dữ liệu quy mô lớn.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Node.js, Go, Python hoặc Java</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">SQL &amp; NoSQL Databases</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Microservices &amp; System Design</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">8-10 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+<!-- Full Stack Developer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col glow-primary border-primary/40">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Full stack engineering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8PgeI4hq2CjTltw2NIKOma_juzhm-KJz07CgwFk3L_fVxNwRPEddEdc95P6mVXGL5CucV12By72RKsO0Man92Nhgk_r7j3fYW4pNpSfn3rzWhPALNRu3hPCbrdv-3pEQ6CWU9J9-g6C2tSlq8R4jp1Hw5X424JD49DjECQq7M8cyM7Fxf5x9zVe5Nq-guZHto8ZHbnjHmTFV9S6w61hG_kHXkYmjhc2omeAEt6FijoATRcSOrmhs2jJipK-fq4bwvWMST7ZkvIy0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+<div class="absolute top-4 right-4">
+<span class="bg-primary text-on-primary text-[10px] font-bold px-2 py-1 rounded shadow-lg uppercase">TOÀN DIỆN</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Full Stack Developer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Làm chủ cả Front-end và Back-end để trở thành kỹ sư phần mềm đa năng.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Javascript Ecosystem (MERN / MEAN)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Deployment &amp; Cloud Basics</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Agile &amp; Software Architecture</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">12-14 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+<!-- DevOps Engineer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="DevOps CI/CD" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEURtS4LkuLvpitQFZ3HQe8KIF897cOjvO1dZS1tImHbI2nM88ThWhUWv-XW4SF9bhfQvcYy3LJ7lRZ2hkZV9oBPoev6lMDHzxfM1IjuD1SoJGloxsfNYKL0GJ1mh638CnmU_829uMAILk7XGM3vpH8iqL5tCK0YJ4TJ-RCwL8-sSIXJJSA-6Y4KGmyWHRVPAhdr5OhiS67kroR_kiI7BXrws9LJIc70v2HT0NoTMyJxbSgL6ym-M6tImMWzpVqyJRX2u7gZIPodI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">DevOps Engineer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Cầu nối giữa phát triển và vận hành hệ thống, tối ưu hóa quy trình triển khai phần mềm.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Docker &amp; Kubernetes (K8s)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">CI/CD Pipelines (Jenkins, Gitlab)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Infrastructure as Code (Terraform)</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">10-12 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+<!-- Cloud Engineer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Cloud computing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp7unwH1WPpY179MM9yRd8sd5nX7tyXVyFKdfz3Xo0Dge2w89xM-4tbXpVrugwoLgHdy_LtP113_zDDCTYjHosHCBUrWD-p106gZuROUQiSYJcIhFPljzu_PmcZBpgSq6h137lLE0nBnJcFQ9RiRSAmnodv7Ni4fa_Ifp1mtsCz80Tk4m-w1TufkcfoGyjGS7XO9P0UvdIQzX_xrnn1zXqdj8KseMbsMqL4s4GXb9Cdf1VX73yh2eEWx-Gl5rBw6Iap03oKF-YebI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cloud Engineer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Làm chủ các nền tảng điện toán đám mây hàng đầu như AWS, Azure và Google Cloud.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Cloud Services (Compute, Storage)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Serverless Architecture</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Networking &amp; Security in Cloud</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">8-10 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+<!-- Cyber Security Engineer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Cybersecurity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvTxusnPMSnQmVvVITB6wjH98ppldZ2yxJdnra2ou1fz3OnND7CpTjS_jep0Qwh_54ryCD6u6bXZdPrgdW5fILdolL0anKdkpa-wAmjtv8d49ougj71WuzTA8cWcHFU8AmBnE9HleBEe5Ekef3fJSFgedwKvHy2G6jUEUROiBMMaCeMejvnc1iCSu-EKt_6kXW2cE8kfufawegk9J9O72dswO2f_DB5yY7XqftisFVlKiGAMj84SS85kPrQCS4yzpRvj6EpyrbA1I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cyber Security Engineer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Bảo vệ hệ thống và dữ liệu khỏi các mối đe dọa an ninh mạng phức tạp hiện nay.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Ethical Hacking &amp; Pen Testing</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Network &amp; Crypto Fundamentals</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Compliance &amp; Risk Management</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">12-16 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+<!-- Data Engineer -->
+<div class="glass-card rounded-xl overflow-hidden group hover:border-primary transition-all duration-300 flex flex-col">
+<div class="h-40 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Data engineering" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuLwmDAnOvK-wQFXbW5D3Z4_bFUaZy8Z23QTJVncGmEvMiY-9JKbQ-SELGitiD7IBPqSPtgXRzhv0O2p1gSFVrPGayzVyMepP35Fj3H8DuMobwn9wrl9geGy0jSTaefrS5kzGZhGv_PbiifjWkxa61KF3caV7PMjDDyWzfa1-hDirOhkLzF9sacbWbObRDKKkBzGm8uQMf1GF3mxeyIJ-po8fbGpjh9NJOlANFtFflEVzEvPTHAs-iWEF35dR4gju6R2IDJ1LhDhE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Data Engineer</h3>
+<p class="text-on-surface-variant text-label-md mb-6 line-clamp-2">Xây dựng và tối ưu hóa hệ thống xử lý dữ liệu quy mô cực lớn cho AI và Analytics.</p>
+<div class="space-y-3 mb-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Big Data (Hadoop, Spark)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">Data Warehousing (Snowflake, Redshift)</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span>
+<span class="text-label-md text-on-surface">ETL Pipelines &amp; Data Orchestration</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-label-sm">10-12 tháng</span>
+</div>
+<a class="text-primary font-label-md hover:underline flex items-center gap-1" href="#">Chi tiết <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-8 mt-16 flex flex-col items-center gap-4 border-t border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-opacity duration-300 font-label-sm text-label-sm" href="#">Quyền riêng tư</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity duration-300 font-label-sm text-label-sm" href="#">Điều khoản</a>
+<a class="text-on-surface-variant hover:text-primary transition-opacity duration-300 font-label-sm text-label-sm" href="#">Sitemap</a>
+</div>
+<p class="font-label-sm text-label-sm text-primary">© 2024 TechBlog. Nền tảng hướng dẫn CNTT hiện đại.</p>
+</footer>
+</main>
+<!-- Floating Interaction Hint -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all group overflow-hidden">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">help</span>
+</button>
+</div>
+<script>
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[type="text"]').focus();
+            }
+        });
+    </script>
+</body></html>

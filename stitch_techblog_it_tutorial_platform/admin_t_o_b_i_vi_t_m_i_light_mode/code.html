@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin - Tạo bài viết mới (Light Mode) | TechBlog Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .rich-text-sim:focus-within {
+            border-color: #004ac6;
+            box-shadow: 0 0 0 2px rgba(0, 74, 198, 0.2);
+        }
+    </style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "outline": "#737686",
+                "on-background": "#191b23",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed": "#d8e2ff",
+                "on-surface-variant": "#434655",
+                "primary": "#004ac6",
+                "tertiary-fixed": "#ffdbcd",
+                "surface-dim": "#d9d9e5",
+                "on-tertiary-fixed-variant": "#7d2d00",
+                "surface-bright": "#faf8ff",
+                "inverse-on-surface": "#f0f0fb",
+                "error-container": "#ffdad6",
+                "secondary-fixed-dim": "#adc6ff",
+                "on-secondary-fixed-variant": "#004395",
+                "on-error-container": "#93000a",
+                "surface-tint": "#0053db",
+                "surface-container-low": "#f3f3fe",
+                "surface-container": "#ededf9",
+                "background": "#faf8ff",
+                "tertiary-fixed-dim": "#ffb596",
+                "inverse-primary": "#b4c5ff",
+                "on-surface": "#191b23",
+                "on-tertiary-fixed": "#360f00",
+                "on-primary-container": "#eeefff",
+                "on-error": "#ffffff",
+                "outline-variant": "#c3c6d7",
+                "on-secondary": "#ffffff",
+                "inverse-surface": "#2e3039",
+                "on-tertiary": "#ffffff",
+                "error": "#ba1a1a",
+                "tertiary": "#943700",
+                "primary-fixed-dim": "#b4c5ff",
+                "secondary-container": "#2170e4",
+                "surface-variant": "#e1e2ed",
+                "secondary": "#0058be",
+                "on-secondary-fixed": "#001a42",
+                "on-primary-fixed-variant": "#003ea8",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#bc4800",
+                "primary-fixed": "#dbe1ff",
+                "primary-container": "#2563eb",
+                "surface-container-highest": "#e1e2ed",
+                "on-tertiary-container": "#ffede6",
+                "surface": "#faf8ff",
+                "on-primary-fixed": "#00174b",
+                "on-secondary-container": "#fefcff",
+                "surface-container-high": "#e7e7f3"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin-mobile": "16px",
+                "sm": "8px",
+                "3xl": "64px",
+                "lg": "24px",
+                "xs": "4px",
+                "margin-desktop": "32px",
+                "gutter": "24px",
+                "md": "16px",
+                "2xl": "48px",
+                "base": "4px",
+                "xl": "32px"
+        },
+        "fontFamily": {
+                "label-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "display-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-lg-mobile": [
+                        "Plus Jakarta Sans"
+                ],
+                "label-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-lg": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.02em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "letterSpacing": "-0.01em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "60px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-sm": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container custom-scrollbar overflow-x-hidden">
+<!-- SideNavBar Shell -->
+<nav class="fixed top-0 left-0 h-full flex flex-col p-4 z-50 bg-surface-container-low border-r border-outline-variant w-64">
+<div class="mb-8">
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary">TechBlog</h1>
+<p class="text-label-sm text-on-surface-variant">IT Tutorial Platform</p>
+</div>
+<div class="flex-1 flex flex-col gap-1 custom-scrollbar overflow-y-auto pr-2">
+<!-- SideNav Items -->
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">home</span>
+<span class="font-label-md text-label-md">Trang chủ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-primary font-bold border-r-4 border-primary bg-surface-container group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">article</span>
+<span class="font-label-md text-label-md">Bài hướng dẫn</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">category</span>
+<span class="font-label-md text-label-md">Danh mục</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">sell</span>
+<span class="font-label-md text-label-md">Thẻ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">account_tree</span>
+<span class="font-label-md text-label-md">Dự án</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">quiz</span>
+<span class="font-label-md text-label-md">Chuẩn bị phỏng vấn</span>
+</a>
+<div class="my-4 border-t border-outline-variant opacity-30"></div>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">map</span>
+<span class="font-label-md text-label-md">Lộ trình học</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 duration-150">smart_toy</span>
+<span class="font-label-md text-label-md">Trợ lý AI</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant pt-4">
+<button class="w-full bg-primary text-on-primary py-2 mb-4 font-label-md text-label-md rounded-lg hover:brightness-110 transition-all shadow-sm">Đăng ký bản tin</button>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">light_mode</span>
+<span class="font-label-md text-label-md">Chế độ sáng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors duration-200 group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Cài đặt</span>
+</a>
+</div>
+</nav>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 left-64 h-16 flex justify-between items-center px-8 z-40 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Admin - Tạo bài viết mới</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group hidden lg:block">
+<input class="bg-surface-container-low border border-outline-variant rounded-lg px-4 py-1.5 w-64 text-label-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all text-on-surface" placeholder="Tìm kiếm nội dung... (Ctrl + K)" type="text"/>
+<span class="absolute right-3 top-2 text-label-sm text-outline-variant font-medium">⌘K</span>
+</div>
+<div class="flex items-center gap-3">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">search</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all">notifications</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Admin Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfI-IHll1NyJ9jXRSiugn_mBLO6tF00J8g4JQ8kqN4QMMjIK1eTIkD178aLkjndaOYPGLXScRrJKm9zjGKkZY2xYLapGISugj1bBSvBc7ydCBFMaaScdH5TQZY-XbTqbRzOHLPp6WrOwukENHJIIa2RnnM7KO0iz8xivmeeanPjd404gc7MtQ2mLuQDDQjQI8LY5pkbjHiRRpOC-vcJPEAF3GrGlXZKHKEGoejwDgKRh5BdooQgnh9XGZHc0u21WZ38ANX1LndGFA"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-12 px-8 min-h-screen">
+<form class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Primary Content -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Title & Slug Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 flex flex-col gap-4 shadow-sm">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Tiêu đề bài viết</label>
+<input class="bg-surface-container-lowest border border-outline-variant text-on-surface text-headline-md font-headline-md p-4 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-outline-variant" placeholder="VD: Hướng dẫn Next.js 14 cho người mới bắt đầu" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Đường dẫn (Slug)</label>
+<div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-primary transition-all">
+<span class="px-4 py-2 text-label-sm text-on-surface-variant border-r border-outline-variant bg-surface-container-low">techblog.vn/blog/</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-label-md p-2 text-on-surface" placeholder="huong-dan-nextjs-14" type="text"/>
+</div>
+</div>
+</section>
+<!-- Editor Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="bg-surface-container-low p-3 border-b border-outline-variant flex flex-wrap gap-2">
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Bold" type="button"><span class="material-symbols-outlined text-[20px]">format_bold</span></button>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Italic" type="button"><span class="material-symbols-outlined text-[20px]">format_italic</span></button>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Heading" type="button"><span class="material-symbols-outlined text-[20px]">title</span></button>
+<div class="w-px h-6 bg-outline-variant mx-1 my-auto"></div>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="List" type="button"><span class="material-symbols-outlined text-[20px]">format_list_bulleted</span></button>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Code" type="button"><span class="material-symbols-outlined text-[20px]">code</span></button>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Image" type="button"><span class="material-symbols-outlined text-[20px]">image</span></button>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Link" type="button"><span class="material-symbols-outlined text-[20px]">link</span></button>
+<div class="w-px h-6 bg-outline-variant mx-1 my-auto"></div>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Undo" type="button"><span class="material-symbols-outlined text-[20px]">undo</span></button>
+<button class="p-2 hover:bg-surface-container rounded transition-colors text-on-surface-variant" title="Redo" type="button"><span class="material-symbols-outlined text-[20px]">redo</span></button>
+</div>
+<div class="p-6 min-h-[500px] rich-text-sim bg-surface-container-lowest outline-none font-body-lg text-on-surface leading-relaxed" contenteditable="true">
+                        Viết nội dung bài hướng dẫn của bạn tại đây... Sử dụng các công cụ định dạng bên trên để làm nổi bật nội dung kỹ thuật. TechBlog hỗ trợ tốt cho việc hiển thị code snippet và sơ đồ hệ thống.
+                    </div>
+</section>
+<!-- SEO Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<h3 class="font-headline-md text-headline-md mb-6 flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary">search</span> Cấu hình SEO
+                    </h3>
+<div class="grid gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">SEO Title</label>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg text-on-surface p-3 focus:ring-2 focus:ring-primary transition-all outline-none" type="text"/>
+<span class="text-label-sm text-outline">0/60 ký tự (Đề xuất: 50-60)</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Meta Description</label>
+<textarea class="bg-surface-container-low border border-outline-variant rounded-lg text-on-surface p-3 focus:ring-2 focus:ring-primary transition-all outline-none" rows="3"></textarea>
+<span class="text-label-sm text-outline">0/160 ký tự (Đề xuất: 150-160)</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Metadata & Controls -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Action Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 sticky top-24 shadow-sm">
+<div class="flex flex-col gap-3">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 shadow-md" type="submit">
+<span class="material-symbols-outlined">send</span> Xuất bản bài viết
+                        </button>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-variant active:scale-95 transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span> Lưu nháp
+                            </button>
+<button class="bg-surface-container border border-outline-variant text-on-surface font-label-md text-label-md py-2.5 rounded-lg hover:bg-surface-variant active:scale-95 transition-all flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span> Xem trước
+                            </button>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-outline-variant flex flex-col gap-4">
+<div class="flex justify-between items-center text-label-md">
+<span class="text-on-surface-variant">Trạng thái:</span>
+<span class="text-primary font-bold bg-primary-container/20 px-2 py-1 rounded">Bản nháp</span>
+</div>
+<div class="flex justify-between items-center text-label-md">
+<span class="text-on-surface-variant">Hiển thị:</span>
+<span class="text-on-surface font-medium">Công khai</span>
+</div>
+<div class="flex justify-between items-center text-label-md">
+<span class="text-on-surface-variant">Ngày đăng:</span>
+<span class="text-on-surface font-medium">Ngay lập tức</span>
+</div>
+</div>
+</div>
+<!-- Thumbnail Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<h4 class="font-label-md text-label-md text-on-surface-variant mb-4 uppercase tracking-wider">Ảnh nền bài viết (Thumbnail)</h4>
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant rounded-lg overflow-hidden aspect-video flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container hover:border-primary transition-all">
+<img alt="Thumbnail Preview" class="absolute inset-0 w-full h-full object-cover opacity-10" data-alt="A clean, professional mockup of a technological blog post thumbnail featuring modern dark-themed software interfaces, vibrant blue accent lighting, and abstract digital patterns like circuit lines or code snippets. The image conveys high technical precision and developer-centric aesthetics with a minimalist and sophisticated mood." id="thumbnail-preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwskzigoFTPbxQdm_tyOVu7wTwZ5kO54Sb7g-RpH3uKb649HXnkAr_5JcFbk4UHFXZyIJ-BkYZx9whABwe1iukeYwCAGMxTLWzLB_zQOtEqDysGK-nvF62Cz69mg8gtiLBa7V-4b5qMzlVYawkPuR9aJMT2XKEJs_AlcMrhZVfl4oQfe1zlAyx8y_ymcQrsQo1XwmSnvxclPjUYLA8sCL3IrVjIclgV3XTcWfrJU2rkOQX976q1NB2-XZGju688HsJkdke_lItwb4"/>
+<div class="z-10 flex flex-col items-center gap-2 p-4 text-center">
+<span class="material-symbols-outlined text-[32px] text-outline">cloud_upload</span>
+<span class="text-label-sm text-on-surface-variant font-medium">Nhấn để tải ảnh lên hoặc kéo thả vào đây</span>
+<span class="text-[10px] text-outline uppercase">PNG, JPG, WEBP (Max. 2MB)</span>
+</div>
+</div>
+</div>
+<!-- Category & Tags -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-3">
+<label class="font-label-md text-label-md text-on-surface-variant">Danh mục bài viết</label>
+<select class="bg-surface-container-low border border-outline-variant text-on-surface text-label-md p-2.5 rounded-lg focus:ring-2 focus:ring-primary transition-all outline-none">
+<option>Lập trình Frontend</option>
+<option>Lập trình Backend</option>
+<option>DevOps &amp; CI/CD</option>
+<option>Cơ sở dữ liệu</option>
+<option>AI &amp; Machine Learning</option>
+</select>
+</div>
+<div class="flex flex-col gap-3">
+<label class="font-label-md text-label-md text-on-surface-variant">Thẻ (Tags)</label>
+<div class="bg-surface-container-low border border-outline-variant p-2 rounded-lg flex flex-wrap gap-2 min-h-[44px]">
+<span class="bg-primary-container/20 text-primary px-2 py-1 rounded text-label-sm flex items-center gap-1 font-medium">#javascript <button class="material-symbols-outlined text-[14px] hover:text-error">close</button></span>
+<span class="bg-primary-container/20 text-primary px-2 py-1 rounded text-label-sm flex items-center gap-1 font-medium">#reactjs <button class="material-symbols-outlined text-[14px] hover:text-error">close</button></span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-label-sm min-w-[100px] p-1 text-on-surface" placeholder="Thêm thẻ..." type="text"/>
+</div>
+<p class="text-[11px] text-outline-variant italic">Nhấn Enter để thêm thẻ mới</p>
+</div>
+</div>
+</div>
+</aside>
+</form>
+</main>
+<!-- Footer Shell -->
+<footer class="ml-64 py-8 mt-auto flex flex-col items-center gap-4 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex gap-8">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">Quyền riêng tư</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">Điều khoản</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-opacity duration-300" href="#">Sitemap</a>
+</div>
+<p class="font-label-sm text-label-sm text-outline">© 2024 TechBlog. Nền tảng hướng dẫn CNTT hiện đại.</p>
+</footer>
+<script>
+        // Simple micro-interactions
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input[placeholder*="Ctrl + K"]').focus();
+            }
+        });
+
+        // Hover effects for the Thumbnail upload area
+        const dropZone = document.querySelector('.group.cursor-pointer');
+        dropZone.addEventListener('mouseenter', () => {
+            dropZone.querySelector('img').classList.replace('opacity-10', 'opacity-20');
+        });
+        dropZone.addEventListener('mouseleave', () => {
+            dropZone.querySelector('img').classList.replace('opacity-20', 'opacity-10');
+        });
+    </script>
+</body></html>
